@@ -1,0 +1,80 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "关闭旧SDL程序",
+            "type": "shell",
+            "command": "cmd",
+            "args": [
+                "/c",
+                "taskkill /f /im SDL3_main.exe >nul 2>&1 2>&1|| exit 0"
+            ]
+        },
+        {
+            "type": "shell",
+            "label": "编译SDL3程序",
+            "command": "E:\\gcc\\bin\\g++.EXE",
+            "args": [
+                "-Wall",
+                "-g3",
+                "-std=c++17",
+                "-Wno-c++-compat",
+                "-fpermissive",
+                "-Wno-permissive",
+                "-I",
+                "${workspaceFolder}\\SDL3\\x86_64-w64-mingw32\\include",
+                "-I",
+                "${workspaceFolder}\\SDL3_ttf\\x86_64-w64-mingw32\\include",
+                "-L",
+                "${workspaceFolder}\\SDL3\\x86_64-w64-mingw32\\lib",
+                "-L",
+                "${workspaceFolder}\\SDL3_ttf\\x86_64-w64-mingw32\\lib",
+                "${file}",
+                "-o",
+                "${workspaceFolder}\\output\\SDL3_main.exe",
+                "-lSDL3_ttf",
+                "-lSDL3",
+                "-lgdi32",
+                "-lwinmm",
+                "-limm32",
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+        },
+        {
+            "label": "编译并运行SDL窗口",
+            "dependsOn": [
+                "关闭旧SDL程序",
+                "编译SDL3程序",
+            ],
+            "dependsOrder": "sequence",
+            "type": "shell",
+            "command": "cmd",
+            "args": [
+                "/c",
+                "cd /d \"${workspaceFolder}\" && start output\\SDL3_main.exe"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+        },
+        {
+            "label": "Git快速上传",
+            "type": "shell",
+            "command": "cmd",
+            "args": [
+                "/c",
+                "git_push.bat"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        }
+    ]
+}

@@ -729,7 +729,7 @@ int main(int argc, char *argv[])
             Door *d = new Door(0,0,0,0,0);
         });
         for(auto b:buttons){
-            b->Draw(ren, font);;;
+            b->Draw(ren, font);
         }
         SDL_RenderPresent(ren);
     }
